@@ -1,0 +1,10 @@
+services:
+  paincast:
+    build: .
+    # or: image: ghcr.io/<you>/paincast:latest
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    # Optional: change defaults (city, medications, storage) without rebuilding:
+    # volumes:
+    #   - ./config.local.js:/usr/share/nginx/html/js/config.local.js:ro
